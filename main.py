@@ -15,25 +15,27 @@ master_sheet = wb["master_sheet"]
 receipt_sheet = wb["receipt_sheet"]
 expenses_sheet = wb["expenses_sheet"]
 
-for receipt in receipts:
-    id = "TXN-" + str(receipt['id'])
-    date_obj = datetime.fromisoformat(receipt['date'])
-    date_key = date_obj.date()
-    time_key = date_obj.time()
-    total = round(int(receipt['qty']) * float(receipt['price']), 2)
+def add_receipt(rcpt, r_sheet):
+    for receipt in rcpt:
+        id = "TXN-" + str(receipt['id'])
+        date_obj = datetime.fromisoformat(receipt['date'])
+        date_key = date_obj.date()
+        time_key = date_obj.time()
+        total = round(int(receipt['qty']) * float(receipt['price']), 2)
 
-    new_row = [id, date_key, time_key, receipt['item'], int(receipt['qty']), float(receipt['price']), total]
-    receipt_sheet.append(new_row)
+        new_row = [id, date_key, time_key, receipt['item'], int(receipt['qty']), float(receipt['price']), total]
+        r_sheet.append(new_row)
 
-for expense in expenses:
-    id = "EXP-" + str(receipt['id'])
-    date_obj = datetime.fromisoformat(receipt['date'])
-    date_key = date_obj.date()
-    time_key = date_obj.time()
-    total = round(int(receipt['qty']) * float(receipt['price']), 2)
+def add_expenses(expn, e_sheet):
+    for expense in expn:
+        id = "EXP-" + str(receipt['id'])
+        date_obj = datetime.fromisoformat(receipt['date'])
+        date_key = date_obj.date()
+        time_key = date_obj.time()
+        total = round(int(receipt['qty']) * float(receipt['price']), 2)
 
-    new_row = [id, date_key, time_key, receipt['item'], int(receipt['qty']), float(receipt['price']), total]
-    expenses_sheet.append(new_row)
+        new_row = [id, date_key, time_key, receipt['item'], int(receipt['qty']), float(receipt['price']), total]
+        e_sheet.append(new_row)
 
 
 wb.save(Path(__file__).parent / "mock_ledger.xlsx")
