@@ -76,11 +76,12 @@ def add_master(rec_sheet, exp_sheet, mas_sheet):
         new_data[id]['kredit'] = kredit
         new_data[id]['balance'] = round(balance, 2)
     
-    print(new_data)
+    for id, data in new_data.items():
+        new_row = [id, data['date'], data['item'], data['debit'], data['kredit'], data['balance']]
+        mas_sheet.append(new_row)
 
 add_receipt(receipts, receipt_sheet)
 add_expenses(expenses, expenses_sheet)
-
 add_master(receipt_sheet, expenses_sheet, master_sheet)
 
-# wb.save(Path(__file__).parent / "mock_ledger.xlsx")
+wb.save(Path(__file__).parent / "mock_ledger.xlsx")
