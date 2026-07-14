@@ -20,7 +20,9 @@ for receipt in receipts:
     date_obj = datetime.fromisoformat(receipt['date'])
     date_key = date_obj.date()
     time_key = date_obj.time()
-    total = receipt['qty'] * receipt['price']
+    total = round(int(receipt['qty']) * float(receipt['price']), 2)
 
-    new_row = [id, date_key, time_key, receipt['item'], receipt['qty'], receipt['price'], total]
+    new_row = [id, date_key, time_key, receipt['item'], int(receipt['qty']), float(receipt['price']), total]
     receipt_sheet.append(new_row)
+
+wb.save(Path(__file__).parent / "mock_ledger.xlsx")
