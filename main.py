@@ -20,3 +20,7 @@ for receipt in receipts:
     date_obj = datetime.fromisoformat(receipt['date'])
     date_key = date_obj.date()
     time_key = date_obj.time()
+    total = receipt['qty'] * receipt['price']
+
+    new_row = [id, date_key, time_key, receipt['item'], receipt['qty'], receipt['price'], total]
+    receipt_sheet.append(new_row)
