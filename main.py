@@ -42,7 +42,30 @@ def add_expenses(expn, e_sheet):
         new_row = [id, date_key, time_key, expense['item'], int(expense['qty']), float(expense['price']), total]
         e_sheet.append(new_row)
 
+def add_master(rec_sheet, exp_sheet, mas_sheet):
+    new_data = {}
+
+    for row_of_cells in rec_sheet.rows:
+        id = row_of_cells[0].value
+        date = row_of_cells[1].value
+        item = row_of_cells[3].value
+        debit = row_of_cells[6].value
+        kredit = None
+
+        new_data.setdefault(id, {'date': None, 'item': '', 'debit': None, 'kredit': None, 'balance': None})
+
+        new_data[id]['date'] = date
+        new_data[id]['item'] = item
+        new_data[id]['debit'] = debit
+        new_data[id]['kredit'] = kredit
+
+        #print(f"{id}, {date}, {item}, {debit}, {kredit}")
+    
+    print(new_data)
+
 add_receipt(receipts, receipt_sheet)
 add_expenses(expenses, expenses_sheet)
 
-wb.save(Path(__file__).parent / "mock_ledger.xlsx")
+add_master(receipt_sheet, expenses_sheet, master_sheet)
+
+# wb.save(Path(__file__).parent / "mock_ledger.xlsx")
