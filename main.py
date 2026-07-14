@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import datetime
 import requests, openpyxl
 
 res_receipt = requests.get("https://6a54b395e49d9eb2cc5506dd.mockapi.io/receipts")
@@ -9,5 +10,13 @@ res_expense.raise_for_status()
 receipts = res_receipt.json()
 expenses = res_expense.json()
 
-wb = openpyxl.load_workbook(Path(r"D:\Ghani\Project\receipt_fetcher\mock_ledger.xlsx"))
-print(wb)
+wb = openpyxl.load_workbook(Path(r"D:\Ghani\Project\auto_mock_ledger\mock_ledger.xlsx"))
+master_sheet = wb["master_sheet"]
+receipt_sheet = wb["receipt_sheet"]
+expenses_sheet = wb["expenses_sheet"]
+
+for receipt in receipts:
+    id = "TXN-" + str(receipt['id'])
+    date_obj = datetime.fromisoformat(receipt['date'])
+    date_key = date_obj.date()
+    time_key = date_obj.time()
