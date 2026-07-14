@@ -15,6 +15,11 @@ master_sheet = wb["master_sheet"]
 receipt_sheet = wb["receipt_sheet"]
 expenses_sheet = wb["expenses_sheet"]
 
+# Clear rows for testing purpose
+master_sheet.delete_rows(2, master_sheet.max_row)
+receipt_sheet.delete_rows(2, receipt_sheet.max_row)
+expenses_sheet.delete_rows(2, expenses_sheet.max_row)
+
 def add_receipt(rcpt, r_sheet):
     for receipt in rcpt:
         id = "TXN-" + str(receipt['id'])
@@ -37,5 +42,7 @@ def add_expenses(expn, e_sheet):
         new_row = [id, date_key, time_key, expense['item'], int(expense['qty']), float(expense['price']), total]
         e_sheet.append(new_row)
 
+add_receipt(receipts, receipt_sheet)
+add_expenses(expenses, expenses_sheet)
 
 wb.save(Path(__file__).parent / "mock_ledger.xlsx")
