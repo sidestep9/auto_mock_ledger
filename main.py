@@ -72,10 +72,13 @@ def add_master(rec_sheet, exp_sheet, mas_sheet):
         transaction.append(round(balance, 2))
     
     for transaction in all_transactions:
-        transaction[1] = transaction[1].date()
-    
-    for transaction in all_transactions:
-        mas_sheet.append(transaction)
+        id_val, dt_obj, item, debit, kredit, balance = transaction
+        date_only = dt_obj.date()
+        debit_cell = debit if debit != 0 else None
+        kredit_cell = kredit if kredit != 0 else None
+
+        new_row = [id_val, date_only, item, debit_cell, kredit_cell, balance]
+        mas_sheet.append(new_row)
 
 add_receipt(receipts, receipt_sheet)
 add_expenses(expenses, expenses_sheet)
