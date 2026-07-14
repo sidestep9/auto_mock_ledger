@@ -55,6 +55,15 @@ def add_master(rec_sheet, exp_sheet, mas_sheet):
         new_transaction = [id, datetime_key, item, debit, 0]
         all_transactions.append(new_transaction)
     
+    for row_of_cells in exp_sheet.iter_rows(min_row=2):
+        id = row_of_cells[0].value
+        datetime_key = datetime.combine(row_of_cells[1].value, row_of_cells[2].value)
+        item = row_of_cells[3].value
+        kredit = row_of_cells[6].value
+
+        new_transaction = [id, datetime_key, item, 0, kredit]
+        all_transactions.append(new_transaction)
+    
     print(all_transactions)
 
 add_receipt(receipts, receipt_sheet)
