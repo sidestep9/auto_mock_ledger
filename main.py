@@ -64,6 +64,13 @@ def add_master(rec_sheet, exp_sheet, mas_sheet):
         new_transaction = [id, datetime_key, item, 0, kredit]
         all_transactions.append(new_transaction)
     
+    all_transactions.sort(key=lambda transaction: transaction[1])
+    
+    for transaction in all_transactions:
+        balance += transaction[3]
+        balance -= transaction[4]
+        transaction.append(round(balance, 2))
+    
     print(all_transactions)
 
 add_receipt(receipts, receipt_sheet)
