@@ -71,7 +71,11 @@ def add_master(rec_sheet, exp_sheet, mas_sheet):
         balance -= transaction[4]
         transaction.append(round(balance, 2))
     
-    print(all_transactions)
+    for transaction in all_transactions:
+        transaction[1] = transaction[1].date()
+    
+    for transaction in all_transactions:
+        mas_sheet.append(transaction)
 
 add_receipt(receipts, receipt_sheet)
 add_expenses(expenses, expenses_sheet)
