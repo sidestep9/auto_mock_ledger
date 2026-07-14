@@ -44,22 +44,37 @@ def add_expenses(expn, e_sheet):
 
 def add_master(rec_sheet, exp_sheet, mas_sheet):
     new_data = {}
+    balance = 0
 
-    for row_of_cells in rec_sheet.rows:
+    for row_of_cells in rec_sheet.iter_rows(min_row=2):
         id = row_of_cells[0].value
         date = row_of_cells[1].value
         item = row_of_cells[3].value
         debit = row_of_cells[6].value
-        kredit = None
+        kredit = 0
+        balance += debit
 
-        new_data.setdefault(id, {'date': None, 'item': '', 'debit': None, 'kredit': None, 'balance': None})
+        new_data.setdefault(id, {'date': None, 'item': '', 'debit': 0, 'kredit': 0, 'balance': 0})
 
         new_data[id]['date'] = date
         new_data[id]['item'] = item
         new_data[id]['debit'] = debit
-        new_data[id]['kredit'] = kredit
+        new_data[id]['balance'] = round(balance, 2)
+    
+    for row_of_cells in exp_sheet.iter_rows(min_row=2):
+        id = row_of_cells[0].value
+        date = row_of_cells[1].value
+        item = row_of_cells[3].value
+        debit = 0
+        kredit = row_of_cells[6].value
+        balance -= kredit
 
-        #print(f"{id}, {date}, {item}, {debit}, {kredit}")
+        new_data.setdefault(id, {'date': None, 'item': '', 'debit': 0, 'kredit': 0, 'balance': 0})
+
+        new_data[id]['date'] = date
+        new_data[id]['item'] = item
+        new_data[id]['kredit'] = kredit
+        new_data[id]['balance'] = round(balance, 2)
     
     print(new_data)
 
