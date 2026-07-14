@@ -32,5 +32,8 @@ for expense in expenses:
     time_key = date_obj.time()
     total = round(int(receipt['qty']) * float(receipt['price']), 2)
 
+    new_row = [id, date_key, time_key, receipt['item'], int(receipt['qty']), float(receipt['price']), total]
+    expenses_sheet.append(new_row)
 
-# wb.save(Path(__file__).parent / "mock_ledger.xlsx")
+
+wb.save(Path(__file__).parent / "mock_ledger.xlsx")
