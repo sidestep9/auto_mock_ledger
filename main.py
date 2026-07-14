@@ -43,41 +43,41 @@ def add_expenses(expn, e_sheet):
         e_sheet.append(new_row)
 
 def add_master(rec_sheet, exp_sheet, mas_sheet):
-    new_data = {}
+    all_transactions = []
     balance = 0
 
     for row_of_cells in rec_sheet.iter_rows(min_row=2):
         id = row_of_cells[0].value
-        date = row_of_cells[1].value
+        datetime_key = datetime.combine(row_of_cells[1].value, row_of_cells[2].value)
         item = row_of_cells[3].value
         debit = row_of_cells[6].value
-        kredit = 0
-        balance += debit
 
-        new_data.setdefault(id, {'date': None, 'item': '', 'debit': 0, 'kredit': 0, 'balance': 0})
-
-        new_data[id]['date'] = date
-        new_data[id]['item'] = item
-        new_data[id]['debit'] = debit
-        new_data[id]['balance'] = round(balance, 2)
+        new_transaction = [id, datetime_key, item, debit, 0]
+        all_transactions.append(new_transaction)
     
     for row_of_cells in exp_sheet.iter_rows(min_row=2):
         id = row_of_cells[0].value
-        date = row_of_cells[1].value
+        datetime_key = datetime.combine(row_of_cells[1].value, row_of_cells[2].value)
         item = row_of_cells[3].value
-        debit = 0
         kredit = row_of_cells[6].value
-        balance -= kredit
 
-        new_data.setdefault(id, {'date': None, 'item': '', 'debit': 0, 'kredit': 0, 'balance': 0})
-
-        new_data[id]['date'] = date
-        new_data[id]['item'] = item
-        new_data[id]['kredit'] = kredit
-        new_data[id]['balance'] = round(balance, 2)
+        new_transaction = [id, datetime_key, item, 0, kredit]
+        all_transactions.append(new_transaction)
     
-    for id, data in new_data.items():
-        new_row = [id, data['date'], data['item'], data['debit'], data['kredit'], data['balance']]
+    all_transactions.sort(key=lambda transaction: transaction[1])
+    
+    for transaction in all_transactions:
+        balance += transaction[3]
+        balance -= transaction[4]
+        transaction.append(round(balance, 2))
+    
+    for transaction in all_transactions:
+        id_val, dt_obj, item, debit, kredit, balance = transaction
+        date_only = dt_obj.date()
+        debit_cell = debit if debit != 0 else None
+        kredit_cell = kredit if kredit != 0 else None
+
+        new_row = [id_val, date_only, item, debit_cell, kredit_cell, balance]
         mas_sheet.append(new_row)
 
 add_receipt(receipts, receipt_sheet)
