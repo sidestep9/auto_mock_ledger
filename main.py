@@ -28,13 +28,13 @@ def add_receipt(rcpt, r_sheet):
 
 def add_expenses(expn, e_sheet):
     for expense in expn:
-        id = "EXP-" + str(receipt['id'])
-        date_obj = datetime.fromisoformat(receipt['date'])
+        id = "EXP-" + str(expense['id'])
+        date_obj = datetime.fromisoformat(expense['date'])
         date_key = date_obj.date()
         time_key = date_obj.time()
-        total = round(int(receipt['qty']) * float(receipt['price']), 2)
+        total = round(int(expense['qty']) * float(expense['price']), 2)
 
-        new_row = [id, date_key, time_key, receipt['item'], int(receipt['qty']), float(receipt['price']), total]
+        new_row = [id, date_key, time_key, expense['item'], int(expense['qty']), float(expense['price']), total]
         e_sheet.append(new_row)
 
 
